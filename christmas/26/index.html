@@ -660,97 +660,121 @@
 
   /* ══════════════════════════════
      RESPONSIVE / GROSSE BEDIENELEMENTE
-     (optimiert für Smartphones ~360px breit, z. B. Galaxy S23)
+     Spiel: Karte ≈ 2/3, Bedienung ≈ 1/3 der Höhe.
+     Ohne Karte füllen die Bedienelemente den ganzen Bildschirm.
   ══════════════════════════════ */
   :root { --text-dim: #9a96a3; }
   html, body { height: 100dvh; }
   .screen {
     max-width: 520px;
     margin: 0 auto;
-    padding-left: 18px;
-    padding-right: 18px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
-  /* Home */
-  #screen-home { gap: 14px; }
-  .home-title { font-size: clamp(3rem, 17vw, 4.5rem); letter-spacing: 0.2em; }
-  .team-name-input { font-size: 1.35rem; padding: 6px 0; }
-  .score-display { font-size: 3.2rem; }
-  .setting-row, .cards-row { padding: 12px 16px; min-height: 64px; gap: 12px; }
-  .setting-label, .cards-label { font-size: 1.05rem; color: var(--text); }
-  .setting-input { font-size: 1.3rem; width: 84px; min-height: 46px; border-radius: 10px; }
-  .btn-reset-cards {
-    font-size: 0.95rem; padding: 10px 14px; min-height: 44px;
-    border-radius: 10px; color: var(--text-dim); border-color: rgba(255,255,255,0.18);
+  /* Gemeinsame Knopf-Optik: große Flächen, Text mittig */
+  .btn-primary, .btn-secondary, .btn-timer, .btn-reset-cards {
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 18px;
   }
-  .btn-primary { font-size: 1.05rem; padding: 20px; letter-spacing: 2.5px; min-height: 60px; }
+  .btn-primary { font-size: clamp(1.1rem, 3vh, 1.6rem); letter-spacing: 3px; padding: 12px; }
   .btn-secondary {
-    font-size: 0.95rem; padding: 18px; min-height: 56px;
-    border-color: rgba(255,255,255,0.18); color: var(--text);
+    font-size: clamp(1rem, 2.6vh, 1.4rem); padding: 12px;
+    border-color: rgba(255,255,255,0.2); color: var(--text);
   }
 
-  /* Intro */
-  .intro-eyebrow { font-size: 0.9rem; letter-spacing: 3px; }
-  .intro-team-name { font-size: clamp(3rem, 17vw, 5rem); overflow-wrap: anywhere; }
-  .intro-sub { font-size: 1.05rem; }
-  .intro-tap-hint { font-size: 1.05rem; padding: 16px 28px; border-color: rgba(255,255,255,0.18); color: var(--text); }
-  .intro-dot { width: 9px; height: 9px; }
+  /* ── Home: alle Zeilen teilen sich die Höhe ── */
+  #screen-home { justify-content: stretch; gap: 10px; }
+  .home-header { flex: 0 0 auto; }
+  .home-title { font-size: clamp(2.4rem, 8vh, 4.5rem); letter-spacing: 0.2em; }
+  .teams-card { flex: 1.3 1 0; display: flex; align-items: center; min-height: 0; padding: 10px 16px; }
+  .teams-row { width: 100%; }
+  .team-name-input { font-size: clamp(1.2rem, 3vh, 1.6rem); padding: 6px 0; }
+  .score-display { font-size: clamp(2.4rem, 7vh, 4rem); }
+  .setting-row, .cards-row { flex: 1 1 0; min-height: 0; padding: 10px 10px 10px 18px; gap: 12px; }
+  .setting-label, .cards-label { font-size: clamp(1rem, 2.5vh, 1.3rem); color: var(--text); }
+  .setting-input {
+    align-self: stretch; width: 96px; font-size: clamp(1.3rem, 3.4vh, 1.9rem);
+    border-radius: 12px;
+  }
+  .btn-reset-cards {
+    align-self: stretch; font-size: clamp(0.95rem, 2.3vh, 1.2rem); padding: 0 16px;
+    color: var(--text); border-color: rgba(255,255,255,0.2); border-radius: 12px;
+  }
+  #btn-start { flex: 1.6 1 0; min-height: 0; }
 
-  /* Game */
-  #screen-game { gap: 10px; }
+  /* ── Intro: der ganze Bildschirm ist die Tippfläche ── */
+  #screen-intro { justify-content: stretch; }
+  .intro-eyebrow { font-size: 0.95rem; letter-spacing: 3px; margin-top: 4vh; }
+  .intro-team-name { font-size: clamp(3rem, 17vw, 5rem); overflow-wrap: anywhere; }
+  .intro-sub { font-size: 1.1rem; margin-bottom: 20px; }
+  .intro-tap-hint {
+    flex: 1; width: 100%; justify-content: center; border-radius: 24px;
+    font-size: clamp(1.3rem, 3.5vh, 1.8rem); color: var(--text);
+    border: 2px dashed rgba(255,255,255,0.2);
+  }
+  .intro-dot { width: 12px; height: 12px; }
+
+  /* ── Spiel ── */
+  #screen-game { gap: 8px; }
+  .game-topbar { flex: 0 0 auto; }
   .game-score-block { min-width: 76px; }
   .game-score-name { font-size: 0.85rem; letter-spacing: 1px; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .game-score-val { font-size: 2.2rem; }
-  .game-turn-indicator { font-size: 0.85rem; letter-spacing: 1px; padding: 6px 14px; }
-  .game-cards-left { font-size: 0.85rem; }
-  .card-area { padding: 24px 18px 46px; }
+  .game-score-val { font-size: 2rem; }
+  .game-center-info { gap: 2px; }
+  .game-turn-indicator { font-size: 0.85rem; letter-spacing: 1px; padding: 5px 14px; }
+  .game-cards-left { font-size: 0.8rem; }
+
+  .card-area { flex: 2 1 0; min-height: 0; padding: 18px 16px 34px; }
   .card-corner { font-size: 0.8rem; }
-  .card-corner.br { bottom: 44px; }
+  .card-corner.br { bottom: 32px; }
   .card-word {
     /* Schriftgröße wird per JS (fitCardWord) an die Wortlänge angepasst */
     font-size: 2.6rem;
     overflow-wrap: normal;
     word-break: normal;
     hyphens: manual;
-    margin-bottom: 14px;
+    margin-bottom: 1.2vh;
   }
   .card-word.too-long { overflow-wrap: anywhere; hyphens: auto; }
+  .card-divider { margin-bottom: 1.2vh; }
   .card-divider-label { font-size: 0.8rem; opacity: 0.8; }
-  .card-forbidden-list { gap: 8px; justify-content: center; }
-  .card-forbidden-list li { font-size: 1.45rem; padding: 10px 14px; border-radius: 12px; }
-  .card-swipe-hint { font-size: 0.85rem; bottom: 14px; color: rgba(26,23,20,0.55); }
-  .timer-area { flex-direction: row; gap: 12px; padding: 0; }
-  .timer-ring-wrap { width: 84px; height: 84px; flex-shrink: 0; }
-  .timer-ring-wrap svg { width: 84px; height: 84px; }
-  .timer-text { font-size: 1.6rem; }
-  .timer-controls { flex: 1; flex-direction: column; gap: 6px; }
-  .timer-controls-row { display: flex; gap: 6px; }
+  .card-forbidden-list { gap: 0.9vh; justify-content: space-evenly; }
+  .card-forbidden-list li {
+    font-size: clamp(1.05rem, 3vh, 1.6rem);
+    padding: clamp(3px, 0.9vh, 10px) 14px;
+    border-radius: 12px;
+  }
+  .card-swipe-hint { font-size: 0.8rem; bottom: 10px; color: rgba(26,23,20,0.55); }
+
+  /* Bedienung: unteres Drittel */
+  .timer-area {
+    flex: 1 1 0; min-height: 0;
+    flex-direction: row; align-items: stretch; gap: 8px; padding: 0;
+  }
+  .timer-ring-wrap { width: auto; height: auto; flex: 2 1 0; min-width: 0; }
+  .timer-ring-wrap svg { width: 100%; height: 100%; }
+  .timer-text { font-size: clamp(1.8rem, 6vh, 3.2rem); }
+  .timer-controls { flex: 3 1 0; display: flex; flex-direction: column; gap: 8px; }
   .btn-timer {
-    flex: 1; font-size: 1rem; padding: 0 10px; min-height: 48px;
-    border-radius: 12px; color: var(--text); border-color: rgba(255,255,255,0.18);
+    flex: 1 1 0; min-height: 0; padding: 0 10px;
+    font-size: clamp(1rem, min(2.8vh, 5vw), 1.5rem); white-space: nowrap;
+    color: var(--text); border-color: rgba(255,255,255,0.2);
   }
 
-  /* Rundenende / Spielende */
-  .roundend-eyebrow, .end-eyebrow { font-size: 0.85rem; letter-spacing: 2.5px; }
+  /* ── Rundenende / Spielende: Knöpfe füllen den Rest ── */
+  #screen-roundend, #screen-end { justify-content: stretch; gap: 14px; }
+  .roundend-eyebrow, .end-eyebrow { font-size: 0.9rem; letter-spacing: 2.5px; margin-top: 2vh; }
   .roundend-title { font-size: 2.6rem; }
   .roundend-gained { font-size: 1.2rem; }
   .roundend-gained strong { font-size: 1.45rem; }
-  .roundend-score-name, .end-score-name { font-size: 0.85rem; letter-spacing: 1.5px; }
+  .roundend-score-name, .end-score-name { font-size: 0.9rem; letter-spacing: 1.5px; }
   .roundend-score-val, .end-score-val { font-size: 3.6rem; }
   .end-winner { overflow-wrap: anywhere; }
-
-  /* Sehr niedrige Bildschirme (Querformat, kleine Handys) */
-  @media (max-height: 640px) {
-    #screen-home { gap: 8px; justify-content: flex-start; overflow-y: auto; }
-    .home-title { font-size: 2.6rem; }
-    .score-display { font-size: 2.4rem; }
-    .setting-row, .cards-row { min-height: 54px; padding: 6px 14px; }
-    .card-forbidden-list li { font-size: 1.15rem; padding: 6px 12px; }
-    .card-area { padding: 16px 16px 40px; }
-    .card-word { margin-bottom: 8px; }
-    .timer-ring-wrap, .timer-ring-wrap svg { width: 68px; height: 68px; }
-    .btn-timer { min-height: 44px; }
-  }
+  .roundend-btns { flex: 1 1 0; min-height: 0; gap: 12px; }
+  .roundend-btns > button { flex: 1 1 0; min-height: 0; }
+  #btn-next-round { flex: 1.6 1 0; }
+  #btn-new-game { flex: 1 1 0; min-height: 0; }
 </style>
 </head>
 <body>
@@ -834,17 +858,15 @@
 
   <div class="timer-area">
     <div class="timer-ring-wrap">
-      <svg width="76" height="76" viewBox="0 0 76 76">
+      <svg viewBox="0 0 76 76">
         <circle class="timer-track" cx="38" cy="38" r="33"/>
         <circle id="timer-progress" class="timer-progress" cx="38" cy="38" r="33"/>
       </svg>
       <div id="timer-text" class="timer-text">90</div>
     </div>
     <div class="timer-controls">
-      <div class="timer-controls-row">
-        <button class="btn-timer" id="btn-pause">⏸ Pause</button>
-        <button class="btn-timer" id="btn-reset-timer">↺ Reset</button>
-      </div>
+      <button class="btn-timer" id="btn-pause">⏸ Pause</button>
+      <button class="btn-timer" id="btn-reset-timer">↺ Reset</button>
       <button class="btn-timer" id="btn-end-round" style="color:#e05a4c;border-color:rgba(224,90,76,0.45)">■ Runde beenden</button>
     </div>
   </div>
