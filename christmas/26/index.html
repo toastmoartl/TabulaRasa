@@ -715,41 +715,80 @@
   }
   .intro-dot { width: 12px; height: 12px; }
 
-  /* ── Spiel ── */
+  /* ── Spiel ──
+     Aufteilung: Spielstand 20 % · Karte ~50 % · Bedienung ~30 %
+     Ergonomie: ein Blick genügt – Begriff (Serif, schwarz) klar getrennt
+     von den verbotenen Wörtern (fett, rot, eng gestapelt). Schriftgrößen
+     werden per JS (fitCard) maximal an den verfügbaren Platz angepasst. */
   #screen-game { gap: 8px; }
-  .game-topbar { flex: 0 0 auto; }
-  .game-score-block { min-width: 76px; }
-  .game-score-name { font-size: 0.85rem; letter-spacing: 1px; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .game-score-val { font-size: 2rem; }
-  .game-center-info { gap: 2px; }
-  .game-turn-indicator { font-size: 0.85rem; letter-spacing: 1px; padding: 5px 14px; }
-  .game-cards-left { font-size: 0.8rem; }
 
-  .card-area { flex: 2 1 0; min-height: 0; padding: 18px 16px 34px; }
-  .card-corner { font-size: 0.8rem; }
-  .card-corner.br { bottom: 32px; }
+  .game-topbar {
+    flex: 0 0 20%; min-height: 0;
+    display: flex; align-items: stretch; gap: 8px;
+  }
+  .game-score-block {
+    flex: 1 1 0; min-width: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 0.4vh;
+    background: var(--surface); border: 2px solid var(--border); border-radius: 18px;
+    opacity: 0.55;
+    transition: opacity .25s, background .25s, border-color .25s;
+  }
+  .game-score-block.is-active { opacity: 1; }
+  .game-score-block.team0.is-active { background: var(--lowen-muted); border-color: var(--lowen); }
+  .game-score-block.team1.is-active { background: var(--adler-muted); border-color: var(--adler); }
+  .game-score-name {
+    font-size: clamp(0.9rem, 2.4vh, 1.3rem); font-weight: 800; letter-spacing: 0.5px;
+    color: var(--text); text-transform: none;
+    max-width: 100%; padding: 0 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .game-score-val { font-size: clamp(2.6rem, 9vh, 5.5rem); letter-spacing: -2px; }
+  .game-score-block::after {
+    content: ''; font-size: clamp(0.75rem, 1.8vh, 1rem); font-weight: 800;
+    text-transform: uppercase; letter-spacing: 1.5px; min-height: 1.2em;
+  }
+  .game-score-block.team0.is-active::after { content: '▲ erklärt'; color: var(--lowen); }
+  .game-score-block.team1.is-active::after { content: '▲ erklärt'; color: var(--adler); }
+  .game-center-info {
+    flex: 0 0 auto; justify-content: center; gap: 0.8vh; min-width: 64px;
+  }
+  .game-turn-indicator { display: none; }
+  .game-cards-left {
+    font-size: clamp(0.85rem, 2vh, 1.1rem); color: var(--text-dim);
+    text-align: center; white-space: nowrap;
+  }
+  #game-round-indicator { color: var(--text); font-weight: 700; }
+
+  .card-area { flex: 5 1 0; min-height: 0; padding: 1.6vh 12px 28px; }
+  .card-corner { display: none; }
   .card-word {
-    /* Schriftgröße wird per JS (fitCardWord) an die Wortlänge angepasst */
-    font-size: 2.6rem;
-    overflow-wrap: normal;
-    word-break: normal;
-    hyphens: manual;
-    margin-bottom: 1.2vh;
+    font-size: 3rem;            /* Startwert, fitCard() rechnet nach */
+    line-height: 1.05;
+    overflow-wrap: normal; word-break: normal; hyphens: manual;
+    margin-bottom: 0.8vh;
+    letter-spacing: -0.5px;
   }
   .card-word.too-long { overflow-wrap: anywhere; hyphens: auto; }
-  .card-divider { margin-bottom: 1.2vh; }
-  .card-divider-label { font-size: 0.8rem; opacity: 0.8; }
-  .card-forbidden-list { gap: 0.9vh; justify-content: space-evenly; }
-  .card-forbidden-list li {
-    font-size: clamp(1.05rem, 3vh, 1.6rem);
-    padding: clamp(3px, 0.9vh, 10px) 14px;
-    border-radius: 12px;
+  .card-divider { margin: 0 auto 0.8vh; width: 70%; }
+  .card-divider::before, .card-divider::after { height: 2px; background: rgba(192,57,43,0.35); }
+  .card-divider-label { font-size: 0.75rem; opacity: 1; letter-spacing: 3px; }
+  .card-forbidden-list {
+    gap: 3px; justify-content: flex-start; overflow: hidden;
   }
-  .card-swipe-hint { font-size: 0.8rem; bottom: 10px; color: rgba(26,23,20,0.55); }
+  .card-forbidden-list li {
+    font-size: 2rem;            /* Startwert, fitCard() rechnet nach */
+    font-weight: 800; line-height: 1.12;
+    color: #a82418;
+    background: rgba(192,57,43,0.09);
+    border-radius: 10px;
+    padding: 0.12em 0.3em;
+    white-space: nowrap;
+  }
+  .card-swipe-hint { font-size: 0.78rem; bottom: 8px; color: rgba(26,23,20,0.55); }
 
-  /* Bedienung: unteres Drittel */
+  /* Bedienung */
   .timer-area {
-    flex: 1 1 0; min-height: 0;
+    flex: 3 1 0; min-height: 0;
     flex-direction: row; align-items: stretch; gap: 8px; padding: 0;
   }
   .timer-ring-wrap { width: auto; height: auto; flex: 2 1 0; min-width: 0; }
@@ -832,7 +871,7 @@
 <!-- ══ GAME ══ -->
 <div id="screen-game" class="screen">
   <div class="game-topbar">
-    <div class="game-score-block">
+    <div class="game-score-block team0" id="game-block0">
       <span id="game-name0" class="game-score-name">Löwen</span>
       <span id="game-score0" class="game-score-val team0">0</span>
     </div>
@@ -841,7 +880,7 @@
       <div id="game-round-indicator" class="game-cards-left">Runde — / —</div>
       <div id="game-cards-left" class="game-cards-left">— Karten</div>
     </div>
-    <div class="game-score-block">
+    <div class="game-score-block team1" id="game-block1">
       <span id="game-name1" class="game-score-name">Adler</span>
       <span id="game-score1" class="game-score-val team1">0</span>
     </div>
@@ -1262,10 +1301,11 @@ function updateGameTopbar() {
   const ind = document.getElementById('game-turn-indicator');
   ind.textContent = teamNames[activeTeam] + ' erklärt';
   ind.className = 'game-turn-indicator team' + activeTeam;
+  document.getElementById('game-block0').classList.toggle('is-active', activeTeam === 0);
+  document.getElementById('game-block1').classList.toggle('is-active', activeTeam === 1);
   document.getElementById('game-round-indicator').textContent =
-    'Runde ' + currentRound + ' / ' + totalRounds;
-  document.getElementById('game-cards-left').textContent =
-    (roundPool.length - poolIndex) + ' Karten';
+    'Runde ' + currentRound + '/' + totalRounds;
+  document.getElementById('game-cards-left').textContent = cardsLeftText();
 }
 
 function showCard() {
@@ -1275,7 +1315,6 @@ function showCard() {
   }
   const card = roundPool[poolIndex];
   document.getElementById('card-word').textContent = card.word;
-  fitCardWord();
   const ul = document.getElementById('card-forbidden');
   ul.innerHTML = '';
   card.forbidden.forEach(f => {
@@ -1283,26 +1322,43 @@ function showCard() {
     li.textContent = f;
     ul.appendChild(li);
   });
-  document.getElementById('game-cards-left').textContent =
-    (roundPool.length - poolIndex) + ' Karten';
+  fitCard();
+  document.getElementById('game-cards-left').textContent = cardsLeftText();
 }
 
-// Schrift des Begriffs so groß wie möglich, ohne Wörter mitten drin zu trennen
-function fitCardWord() {
-  const el = document.getElementById('card-word');
-  el.classList.remove('too-long');
-  const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-  const maxPx = 2.6 * rootPx, minPx = 1.35 * rootPx;
-  let size = maxPx;
-  el.style.fontSize = size + 'px';
-  while (size > minPx && el.scrollWidth > el.clientWidth + 1) {
-    size -= 1;
-    el.style.fontSize = size + 'px';
+function cardsLeftText() {
+  const n = roundPool.length - poolIndex;
+  return n + (n === 1 ? ' Karte' : ' Karten');
+}
+
+// Begriff und verbotene Wörter so groß wie möglich darstellen:
+// erst den Begriff an die Breite anpassen (ohne Trennung mitten im Wort),
+// dann die verbotenen Wörter so groß, dass alle fünf in den Rest passen.
+function fitCard() {
+  const card = document.getElementById('card-area');
+  const word = document.getElementById('card-word');
+  const list = document.getElementById('card-forbidden');
+  const items = [...list.children];
+  if (!card.clientHeight) return;
+
+  word.classList.remove('too-long');
+  let w = Math.min(84, card.clientHeight * 0.2);
+  word.style.fontSize = w + 'px';
+  while (w > 22 && (word.scrollWidth > word.clientWidth + 1 || word.offsetHeight > card.clientHeight * 0.32)) {
+    w -= 1; word.style.fontSize = w + 'px';
   }
-  if (el.scrollWidth > el.clientWidth + 1) el.classList.add('too-long');
+  if (word.scrollWidth > word.clientWidth + 1) word.classList.add('too-long');
+
+  const fits = () => list.scrollHeight <= list.clientHeight + 1 &&
+    items.every(li => li.scrollWidth <= li.clientWidth + 1);
+  let f = Math.min(Math.max(w * 0.9, 38), 58);
+  const setF = () => items.forEach(li => li.style.fontSize = f + 'px');
+  setF();
+  while (f > 14 && !fits()) { f -= 1; setF(); }
+  items.forEach(li => li.style.whiteSpace = fits() ? 'nowrap' : 'normal');
 }
 window.addEventListener('resize', () => {
-  if (document.getElementById('screen-game').classList.contains('active')) fitCardWord();
+  if (document.getElementById('screen-game').classList.contains('active')) fitCard();
 });
 
 function markCurrentCardUsed() {
