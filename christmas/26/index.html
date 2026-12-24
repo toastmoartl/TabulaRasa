@@ -657,6 +657,100 @@
   .flash.green { background: rgba(39,174,96,0.2); }
   .flash.red   { background: rgba(231,76,60,0.2); }
   .flash.show  { opacity: 1; }
+
+  /* ══════════════════════════════
+     RESPONSIVE / GROSSE BEDIENELEMENTE
+     (optimiert für Smartphones ~360px breit, z. B. Galaxy S23)
+  ══════════════════════════════ */
+  :root { --text-dim: #9a96a3; }
+  html, body { height: 100dvh; }
+  .screen {
+    max-width: 520px;
+    margin: 0 auto;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  /* Home */
+  #screen-home { gap: 14px; }
+  .home-title { font-size: clamp(3rem, 17vw, 4.5rem); letter-spacing: 0.2em; }
+  .team-name-input { font-size: 1.35rem; padding: 6px 0; }
+  .score-display { font-size: 3.2rem; }
+  .setting-row, .cards-row { padding: 12px 16px; min-height: 64px; gap: 12px; }
+  .setting-label, .cards-label { font-size: 1.05rem; color: var(--text); }
+  .setting-input { font-size: 1.3rem; width: 84px; min-height: 46px; border-radius: 10px; }
+  .btn-reset-cards {
+    font-size: 0.95rem; padding: 10px 14px; min-height: 44px;
+    border-radius: 10px; color: var(--text-dim); border-color: rgba(255,255,255,0.18);
+  }
+  .btn-primary { font-size: 1.05rem; padding: 20px; letter-spacing: 2.5px; min-height: 60px; }
+  .btn-secondary {
+    font-size: 0.95rem; padding: 18px; min-height: 56px;
+    border-color: rgba(255,255,255,0.18); color: var(--text);
+  }
+
+  /* Intro */
+  .intro-eyebrow { font-size: 0.9rem; letter-spacing: 3px; }
+  .intro-team-name { font-size: clamp(3rem, 17vw, 5rem); overflow-wrap: anywhere; }
+  .intro-sub { font-size: 1.05rem; }
+  .intro-tap-hint { font-size: 1.05rem; padding: 16px 28px; border-color: rgba(255,255,255,0.18); color: var(--text); }
+  .intro-dot { width: 9px; height: 9px; }
+
+  /* Game */
+  #screen-game { gap: 10px; }
+  .game-score-block { min-width: 76px; }
+  .game-score-name { font-size: 0.85rem; letter-spacing: 1px; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .game-score-val { font-size: 2.2rem; }
+  .game-turn-indicator { font-size: 0.85rem; letter-spacing: 1px; padding: 6px 14px; }
+  .game-cards-left { font-size: 0.85rem; }
+  .card-area { padding: 24px 18px 46px; }
+  .card-corner { font-size: 0.8rem; }
+  .card-corner.br { bottom: 44px; }
+  .card-word {
+    /* Schriftgröße wird per JS (fitCardWord) an die Wortlänge angepasst */
+    font-size: 2.6rem;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: manual;
+    margin-bottom: 14px;
+  }
+  .card-word.too-long { overflow-wrap: anywhere; hyphens: auto; }
+  .card-divider-label { font-size: 0.8rem; opacity: 0.8; }
+  .card-forbidden-list { gap: 8px; justify-content: center; }
+  .card-forbidden-list li { font-size: 1.45rem; padding: 10px 14px; border-radius: 12px; }
+  .card-swipe-hint { font-size: 0.85rem; bottom: 14px; color: rgba(26,23,20,0.55); }
+  .timer-area { flex-direction: row; gap: 12px; padding: 0; }
+  .timer-ring-wrap { width: 84px; height: 84px; flex-shrink: 0; }
+  .timer-ring-wrap svg { width: 84px; height: 84px; }
+  .timer-text { font-size: 1.6rem; }
+  .timer-controls { flex: 1; flex-direction: column; gap: 6px; }
+  .timer-controls-row { display: flex; gap: 6px; }
+  .btn-timer {
+    flex: 1; font-size: 1rem; padding: 0 10px; min-height: 48px;
+    border-radius: 12px; color: var(--text); border-color: rgba(255,255,255,0.18);
+  }
+
+  /* Rundenende / Spielende */
+  .roundend-eyebrow, .end-eyebrow { font-size: 0.85rem; letter-spacing: 2.5px; }
+  .roundend-title { font-size: 2.6rem; }
+  .roundend-gained { font-size: 1.2rem; }
+  .roundend-gained strong { font-size: 1.45rem; }
+  .roundend-score-name, .end-score-name { font-size: 0.85rem; letter-spacing: 1.5px; }
+  .roundend-score-val, .end-score-val { font-size: 3.6rem; }
+  .end-winner { overflow-wrap: anywhere; }
+
+  /* Sehr niedrige Bildschirme (Querformat, kleine Handys) */
+  @media (max-height: 640px) {
+    #screen-home { gap: 8px; justify-content: flex-start; overflow-y: auto; }
+    .home-title { font-size: 2.6rem; }
+    .score-display { font-size: 2.4rem; }
+    .setting-row, .cards-row { min-height: 54px; padding: 6px 14px; }
+    .card-forbidden-list li { font-size: 1.15rem; padding: 6px 12px; }
+    .card-area { padding: 16px 16px 40px; }
+    .card-word { margin-bottom: 8px; }
+    .timer-ring-wrap, .timer-ring-wrap svg { width: 68px; height: 68px; }
+    .btn-timer { min-height: 44px; }
+  }
 </style>
 </head>
 <body>
@@ -747,9 +841,11 @@
       <div id="timer-text" class="timer-text">90</div>
     </div>
     <div class="timer-controls">
-      <button class="btn-timer" id="btn-pause">⏸ Pause</button>
-      <button class="btn-timer" id="btn-reset-timer">↺ Reset</button>
-      <button class="btn-timer" id="btn-end-round" style="color:#c0392b;border-color:rgba(192,57,43,0.35)">■ Runde</button>
+      <div class="timer-controls-row">
+        <button class="btn-timer" id="btn-pause">⏸ Pause</button>
+        <button class="btn-timer" id="btn-reset-timer">↺ Reset</button>
+      </div>
+      <button class="btn-timer" id="btn-end-round" style="color:#e05a4c;border-color:rgba(224,90,76,0.45)">■ Runde beenden</button>
     </div>
   </div>
 </div>
@@ -1157,6 +1253,7 @@ function showCard() {
   }
   const card = roundPool[poolIndex];
   document.getElementById('card-word').textContent = card.word;
+  fitCardWord();
   const ul = document.getElementById('card-forbidden');
   ul.innerHTML = '';
   card.forbidden.forEach(f => {
@@ -1167,6 +1264,24 @@ function showCard() {
   document.getElementById('game-cards-left').textContent =
     (roundPool.length - poolIndex) + ' Karten';
 }
+
+// Schrift des Begriffs so groß wie möglich, ohne Wörter mitten drin zu trennen
+function fitCardWord() {
+  const el = document.getElementById('card-word');
+  el.classList.remove('too-long');
+  const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const maxPx = 2.6 * rootPx, minPx = 1.35 * rootPx;
+  let size = maxPx;
+  el.style.fontSize = size + 'px';
+  while (size > minPx && el.scrollWidth > el.clientWidth + 1) {
+    size -= 1;
+    el.style.fontSize = size + 'px';
+  }
+  if (el.scrollWidth > el.clientWidth + 1) el.classList.add('too-long');
+}
+window.addEventListener('resize', () => {
+  if (document.getElementById('screen-game').classList.contains('active')) fitCardWord();
+});
 
 function markCurrentCardUsed() {
   const used = getUsedIds();
